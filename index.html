@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>I'm sorry, Mansi.</title>
+<meta property="og:title" content="I messed up. Read this whenever you're ready. 🤍" />
+<meta property="og:description" content="No jokes this time. Just the truth. — Om" />
+<style>
+  :root{
+    --bg:#05060a; --bg2:#0b0f1e; --cyan:#4df0ff; --cyan-dim:#1c6c78;
+    --pink:#ff5c8a; --pink-dark:#e03e6d; --green:#3fd07a;
+    --txt:#e8f6ff; --muted:#7f96a8; --card:#11182b; --gold:#ffd27a;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;min-height:100%;overflow-x:hidden;}
+  body{
+    font-family:"SF Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
+    background:radial-gradient(1200px 800px at 50% -10%,#101a33 0%,var(--bg2) 45%,var(--bg) 100%);
+    color:var(--txt); min-height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    padding:22px; position:relative;
+  }
+  .stars{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none;}
+  .star{position:absolute;background:#fff;border-radius:50%;opacity:.5;animation:tw 3s ease-in-out infinite;}
+  @keyframes tw{0%,100%{opacity:.12}50%{opacity:.7}}
+
+  .wrap{position:relative;z-index:2;width:100%;max-width:620px;}
+  .screen{display:none;animation:fade .7s ease;}
+  .screen.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  .mono-sm{color:var(--cyan);font-size:.8rem;letter-spacing:1px;opacity:.8;}
+  h1{font-size:clamp(1.4rem,5.2vw,2.1rem);line-height:1.3;margin:.4em 0;font-weight:800;}
+  h2{font-size:clamp(1.1rem,4.2vw,1.5rem);margin:.3em 0;}
+  p{font-size:clamp(.96rem,3.4vw,1.08rem);line-height:1.7;color:#dbe9f5;}
+  .muted{color:var(--muted);}
+  .cyan{color:var(--cyan);}
+  .pink{color:var(--pink);}
+  .gold{color:var(--gold);}
+
+  .card{background:var(--card);border:1px solid rgba(77,240,255,.16);border-radius:16px;
+    padding:26px 24px;box-shadow:0 10px 40px rgba(0,0,0,.5);}
+  .photo{width:100%;border-radius:12px;display:block;margin:0 auto 18px;
+    border:1px solid rgba(255,255,255,.1);max-height:52vh;object-fit:contain;background:#06080f;}
+
+  .btn{border:none;border-radius:40px;padding:14px 30px;font-size:1rem;font-weight:700;
+    cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .2s,background .2s;
+    box-shadow:0 6px 18px rgba(0,0,0,.35);}
+  .btn:active{transform:scale(.97);}
+  .btn-cyan{background:var(--cyan);color:#04121a;}
+  .btn-cyan:hover{transform:scale(1.04);box-shadow:0 0 24px rgba(77,240,255,.45);}
+  .btn-ghost{background:transparent;border:1px solid var(--cyan-dim);color:var(--cyan);box-shadow:none;}
+  .btn-ghost:hover{border-color:var(--cyan);}
+
+  .center{text-align:center;}
+  .left{text-align:left;}
+  .pad{margin-top:24px;}
+  .tiny{font-size:.78rem;color:var(--muted);margin-top:18px;}
+
+  .own{border-left:3px solid var(--pink);padding:4px 0 4px 16px;margin:16px 0;text-align:left;}
+  .own b{color:var(--pink);}
+  .promise{background:#0a1120;border:1px solid rgba(77,240,255,.14);border-radius:12px;
+    padding:16px 18px;margin:10px 0;text-align:left;font-size:.98rem;line-height:1.6;}
+  .promise span{color:var(--cyan);font-weight:700;}
+
+  .dots{display:flex;gap:8px;justify-content:center;margin-bottom:18px;}
+  .dot{width:8px;height:8px;border-radius:50%;background:#223049;transition:background .3s;}
+  .dot.on{background:var(--cyan);}
+
+  .hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5;}
+  .heart{position:absolute;bottom:-40px;font-size:24px;animation:floatUp linear forwards;}
+  @keyframes floatUp{to{transform:translateY(-112vh) rotate(360deg);opacity:0;}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="wrap">
+
+  <!-- ===== SCREEN 0 : KNOCK ===== -->
+  <section class="screen active" id="s0">
+    <div class="card center">
+      <div class="mono-sm">// no boot sequence this time. no puzzles. no jokes.</div>
+      <h1>Mansi, I know you asked for space.</h1>
+      <p>So I'm not going to keep texting you. This is one page, you open it <span class="cyan">whenever you want</span> — today, after SSB, or never. No pressure, no notifications, no "reply please."</p>
+      <p class="muted">I just needed to say the real thing properly, without hiding behind a joke for once.</p>
+      <div class="pad"><button class="btn btn-cyan" onclick="go('s1')">okay →</button></div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 1 : OWN IT ===== -->
+  <section class="screen" id="s1">
+    <div class="card">
+      <div class="dots"><i class="dot on"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+      <div class="mono-sm center">// what I actually did</div>
+      <h2 class="center">I'm not going to soften it.</h2>
+      <div class="own">
+        <p>I called you ugly. I said you needed plastic surgery. I made a joke about someone being sick at your photo. I kept teasing you about how you look even after you went quiet.</p>
+      </div>
+      <p>None of that was a joke landing wrong. It was me being cruel about the one thing I had <b>no right</b> to touch, and then calling it "banter" so I didn't have to own it.</p>
+      <p class="muted">You told me "esi baate Sourav ne bhi nahi boli thi." That one sentence is the one I can't stop thinking about. You trusted me to be <i>better</i>, and I handed you a reason to wonder if I'm worse. That's on me — fully.</p>
+      <div class="pad center"><button class="btn btn-cyan" onclick="go('s2')">continue →</button></div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 2 : WHY IT WAS WRONG ===== -->
+  <section class="screen" id="s2">
+    <div class="card">
+      <div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot"></i><i class="dot"></i></div>
+      <div class="mono-sm center">// why it actually hurt — and I get it now</div>
+      <h2 class="center">The problem was never your face.</h2>
+      <p>The problem was me. You asked me, more than once, to stop. You said <span class="pink">"please don't talk to me for a few days."</span> You said <span class="pink">"maafi mat maanga karo."</span> And I kept going anyway — more sorries, more jokes, more pushing — because I was thinking about my own guilt, not about what you needed.</p>
+      <p>That's the thing I'm actually ashamed of: not one bad comment, but that when you set a boundary, I treated it like something to talk you out of.</p>
+      <p class="muted">You are allowed to be angry. You are allowed to need days. You don't owe me a reply, a photo, or a "it's okay." I made you feel small and then crowded you when you tried to step back. I understand why that scared you about us.</p>
+      <div class="pad center"><button class="btn btn-cyan" onclick="go('s3')">continue →</button></div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 3 : THE TRUTH ABOUT HER ===== -->
+  <section class="screen" id="s3">
+    <div class="card center">
+      <div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></div>
+      <img class="photo" src="images/mansi_face.jpeg" alt="Mansi" />
+      <div class="mono-sm">// and now the part I actually believe</div>
+      <h2>Here's the truth, with nothing attached to it.</h2>
+      <p>You are the most beautiful girl I have ever met. Not as a take-back, not to make you stop being mad — I don't get to decide when you stop being mad. Just because it's true and I was an idiot to ever imply otherwise.</p>
+      <p class="muted">Beautiful face, yes. But also: the person who teaches robotics 52 km each way, who's chasing those stars at SSB, who stays up till 3am on four hours of sleep, who bought a world map because she actually intends to see it. I got lucky in a way I clearly didn't deserve this week.</p>
+      <p class="pink">I am so lucky to have you. I knew it on 24 Sept and I know it more now. I just forgot to act like it for one stupid day.</p>
+      <div class="pad"><button class="btn btn-cyan" onclick="go('s4')">one last thing →</button></div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 4 : WHAT CHANGES ===== -->
+  <section class="screen" id="s4">
+    <div class="card">
+      <div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i></div>
+      <div class="mono-sm center">// not promises in words. things I'll actually do.</div>
+      <h2 class="center">What's going to be different.</h2>
+      <div class="promise"><span>1.</span> No more "jokes" about how you look. Ever. That well is closed — I don't get to draw from it.</div>
+      <div class="promise"><span>2.</span> When you say stop, or you need space, I stop. The first time. Without negotiating.</div>
+      <div class="promise"><span>3.</span> You asked me to express boundaries and narazgi like a grown-up instead of roasting. I'm going to learn that. Sobby was right about you being seedhi-saadhi — you deserve someone who protects that, not someone who tests it.</div>
+      <p class="center muted pad">So here's me actually doing #2: I'm going quiet now. Take all the time you need — after SSB, whenever. I'm not going anywhere.</p>
+      <div class="pad center"><button class="btn btn-cyan" onclick="go('s5')">🤍</button></div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 5 : CLOSE ===== -->
+  <section class="screen" id="s5">
+    <div class="card center">
+      <div style="font-size:3rem;">🤍</div>
+      <h1>I'm sorry, Mansi.</h1>
+      <p>Really. Not the five rushed sorries from today — this one.</p>
+      <p class="muted">No reply needed. I'll be here, being better, whenever you're ready. And not a second before you want me to be.</p>
+      <div class="tiny">— Om · 11.12.26 · still the luckiest, still choosing you 🤍</div>
+    </div>
+  </section>
+
+</div>
+<div class="hearts" id="hearts"></div>
+
+<script>
+/* starfield */
+(function(){const s=document.getElementById('stars');for(let i=0;i<70;i++){const d=document.createElement('div');d.className='star';const sz=Math.random()*2+1;d.style.width=d.style.height=sz+'px';d.style.left=Math.random()*100+'%';d.style.top=Math.random()*100+'%';d.style.animationDelay=(Math.random()*3)+'s';s.appendChild(d);}})();
+
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='s5') celebrate();
+}
+
+/* gentle hearts on the final screen only */
+function celebrate(){
+  const c=document.getElementById('hearts');const sym=['🤍','🤍','✨','💫'];
+  for(let i=0;i<34;i++){const h=document.createElement('div');h.className='heart';
+    h.textContent=sym[Math.floor(Math.random()*sym.length)];
+    h.style.left=Math.random()*100+'vw';h.style.fontSize=(16+Math.random()*20)+'px';
+    h.style.animationDuration=(4+Math.random()*4)+'s';h.style.animationDelay=(Math.random()*2)+'s';
+    c.appendChild(h);setTimeout(()=>h.remove(),10000);}
+}
+</script>
+</body>
+</html>
